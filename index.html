@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anant Prem - Meri Biwi jii Ke Liye</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Lora:italic,wght@400;700&family=Playfair+Display:ital,wght@0,400;0,900;1,400&display=swap');
+
+        :root {
+            --gold: #d4af37;
+            --deep-red: #4a0404;
+            --soft-pink: #ffc1e3;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: #000;
+            color: #fff;
+            font-family: 'Lora', serif;
+            overflow-x: hidden;
+        }
+
+        /* Royal Background */
+        .bg-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, #2c0000 0%, #000 100%);
+            z-index: -1;
+        }
+
+        /* Initial Envelope */
+        #envelope-wrapper {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            background: #000;
+            z-index: 1000;
+            position: fixed;
+            width: 100%;
+            transition: 1.5s all ease;
+        }
+
+        .envelope {
+            font-size: 100px;
+            cursor: pointer;
+            filter: drop-shadow(0 0 20px var(--gold));
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* Main Content */
+        .main-container {
+            display: none;
+            padding: 50px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .chapter {
+            margin-bottom: 150px;
+            opacity: 0;
+            transform: scale(0.9);
+            transition: 1.5s all ease;
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 50px 0 50px 0;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .chapter.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .chapter-num {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold);
+            letter-spacing: 5px;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .chapter-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: var(--soft-pink);
+            margin-bottom: 30px;
+        }
+
+        .chapter-content {
+            font-size: 1.1rem;
+            line-height: 2;
+            color: #e0e0e0;
+            font-style: italic;
+        }
+
+        /* Floating Decoration */
+        .decor {
+            position: fixed;
+            pointer-events: none;
+            z-index: 10;
+            font-size: 20px;
+            opacity: 0.5;
+        }
+
+        /* The Big Finale */
+        .grand-letter {
+            background: linear-gradient(to bottom, transparent, rgba(74, 4, 4, 0.5), #000);
+            padding: 100px 20px;
+            text-align: center;
+            border-top: 2px solid var(--gold);
+        }
+
+        .royal-btn {
+            background: var(--gold);
+            color: #000;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-weight: bold;
+            text-transform: uppercase;
+            border: none;
+            margin-top: 30px;
+            box-shadow: 0 0 20px var(--gold);
+        }
+
+        #scroll-hint {
+            position: fixed;
+            bottom: 20px;
+            width: 100%;
+            text-align: center;
+            color: var(--gold);
+            font-size: 0.8rem;
+            display: none;
+        }
+    </style>
+</head>
+<body onscroll="handleScroll()">
+
+    <div class="bg-overlay"></div>
+
+    <!-- START: Envelope -->
+    <div id="envelope-wrapper" onclick="openMuseum()">
+        <div class="envelope">✉️</div>
+        <p style="margin-top: 20px; color: var(--gold); letter-spacing: 2px;">CLICK TO OPEN MY HEART</p>
+    </div>
+
+    <!-- MAIN MUSEUM -->
+    <div class="main-container" id="museum">
+        
+        <!-- Chapter 1 -->
+        <div class="chapter">
+            <span class="chapter-num">CHAPTER I</span>
+            <h2 class="chapter-title">Mera Pehla Khayal ❤️</h2>
+            <p class="chapter-content">
+                Jab maine pehli baar aapko dekha, mujhe nahi pata tha ki aap meri poori duniya ban jayengi. <br><br>
+                Wo din meri zindagi ka sabse bada turning point tha. Aap sirf ek insaan nahi, mere liye 'Khuda ka Noor' ban kar aayi hain.
+            </p>
+        </div>
+
+        <!-- Chapter 2 -->
+        <div class="chapter">
+            <span class="chapter-num">CHAPTER II</span>
+            <h2 class="chapter-title">Meri Parvati, Meri Shakti ❤️</h2>
+            <p class="chapter-content">
+                Duniya mein rishte bahut hote hain, par hamara rishta 'Sacred' hai. <br><br>
+                Aap meri Parvati hain, jo mujhe har buraai se bachati hain. Aapki duaon mein wo dum hai ki main har jung jeet sakta hoon. Meri har saans aapki hai.
+            </p>
+        </div>
+
+        <!-- Chapter 3 -->
+        <div class="chapter">
+            <span class="chapter-num">CHAPTER III</span>
+            <h2 class="chapter-title">Nanhi Princess Ke Nakhre ❤️</h2>
+            <p class="chapter-content">
+                Chahe aap kitni bhi badi ho jayein, mere liye aap hamesha wahi 'Nanhi Princess' rahengi. <br><br>
+                Aapka wo gussa, wo ruthna, aur phir mere ek chocolate ya pyaar bhari baat par maan jana... main in palon ko duniya ki har cheez se upar rakhta hoon.
+            </p>
+        </div>
+
+        <!-- Chapter 4 -->
+        <div class="chapter">
+            <span class="chapter-num">CHAPTER IV</span>
+            <h2 class="chapter-title">The Vow (Mera Wada) ❤️</h2>
+            <p class="chapter-content">
+                Main wada karta hoon ki main aapka 'Baby' jaisa khayal rakhunga, aapka 'Dost' ban kar sununga, aur aapka 'Humsafar' ban kar hamesha sath chalunga. <br><br>
+                Aapki aankhon mein kabhi aansu nahi aane dunga, aur agar aaye, toh wo sirf khushi ke honge.
+            </p>
+        </div>
+
+        <!-- Chapter 5 -->
+        <div class="chapter">
+            <span class="chapter-num">CHAPTER V</span>
+            <h2 class="chapter-title">Modern Love & Tech ❤️</h2>
+            <p class="chapter-content">
+                Log kehte hain digital duniya mein jazbaat khatam ho jate hain. Par dekhiye, maine har ek code ki line mein aapke liye apna dil piroya hai. <br><br>
+                Aapki smile hi mere har program ka 'Success Output' hai.
+            </p>
+        </div>
+
+        <!-- THE FINAL DEEP SECTION -->
+        <div class="grand-letter">
+            <h1 style="font-family: 'Playfair Display', serif; font-size: 3rem; color: var(--gold);">The Eternal Love</h1>
+            <p style="margin-top: 40px; font-size: 1.2rem; line-height: 2.2; max-width: 600px; margin-left: auto; margin-right: auto;">
+                Meri Pyari Biwi jii, <br><br>
+                Aane wala 10th May sirf aapka birthday nahi hai, wo us din ka jashn hai jab is duniya ko uska sabse sundar tohfa mila. <br><br>
+                Main bahut lucky hoon ki aap meri hain. Aap mere ghar ki raunak hain, mere dil ki dhadkan hain, aur meri zindagi ka ekmatra sach hain. <br><br>
+                <span style="color: var(--gold); font-size: 1.8rem; font-family: 'Dancing Script';">I Love You Beyond Everything. ❤️</span>
+            </p>
+            <div style="font-size: 5rem; margin: 30px 0;">💍</div>
+            <p style="letter-spacing: 5px; color: var(--soft-pink);">HAMESHA KE LIYE... SIRF AAPKA</p>
+        </div>
+
+    </div>
+
+    <div id="scroll-hint">Dhire-dhire niche jaiye... ❤️</div>
+
+    <script>
+        function openMuseum() {
+            document.getElementById('envelope-wrapper').style.transform = 'translateY(-100vh)';
+            setTimeout(() => {
+                document.getElementById('museum').style.display = 'block';
+                document.getElementById('scroll-hint').style.display = 'block';
+                handleScroll(); // Trigger first chapter
+            }, 1000);
+        }
+
+        function handleScroll() {
+            const chapters = document.querySelectorAll('.chapter');
+            chapters.forEach(c => {
+                const rect = c.getBoundingClientRect();
+                if (rect.top < window.innerHeight * 0.8) {
+                    c.classList.add('show');
+                }
+            });
+            
+            // Randomly spawn floating elements
+            if(Math.random() > 0.95) spawnDecor();
+        }
+
+        function spawnDecor() {
+            const icons = ['✨', '🌸', '💖', '💍', '🧿'];
+            const d = document.createElement('div');
+            d.className = 'decor';
+            d.innerText = icons[Math.floor(Math.random() * icons.length)];
+            d.style.left = Math.random() * 100 + 'vw';
+            d.style.top = '100vh';
+            document.body.appendChild(d);
+
+            let pos = 100;
+            const drift = (Math.random() - 0.5) * 2;
+            const anim = setInterval(() => {
+                pos -= 1;
+                d.style.top = pos + 'vh';
+                d.style.left = (parseFloat(d.style.left) + drift) + 'vw';
+                if(pos < -10) {
+                    clearInterval(anim);
+                    d.remove();
+                }
+            }, 30);
+        }
+    </script>
+</body>
+</html>
